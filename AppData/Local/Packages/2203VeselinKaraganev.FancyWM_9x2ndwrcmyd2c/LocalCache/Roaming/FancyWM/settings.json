@@ -13,8 +13,8 @@
   "WindowPadding": 8,
   "PanelHeight": 18,
   "PanelFontSize": 12,
-  "ShowFocus": true,
-  "ShowFocusDuringAction": false,
+  "ShowFocus": false,
+  "ShowFocusDuringAction": true,
   "OverrideAccentColor": false,
   "CustomAccentColor": "#5E81ACFF",
   "Keybindings": {
