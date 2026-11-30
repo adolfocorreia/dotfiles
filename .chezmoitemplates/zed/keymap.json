@@ -1,0 +1,124 @@
+// Zed keymap
+// Documentation:
+// - https://zed.dev/docs/key-bindings
+// - https://zed.dev/docs/vim
+// Default key bindings: https://github.com/zed-industries/zed/blob/main/assets/keymaps
+[
+  {
+    // Sane Ctrl-Tab behaviour
+    "context": "Pane",
+    "bindings": {
+      "ctrl-tab": "pane::ActivateNextItem",
+      "ctrl-shift-tab": "pane::ActivatePreviousItem",
+    },
+  },
+  {
+    // Navigate through non-code panes using vim-like bindings
+    "context": "Dock",
+    "bindings": {
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+    },
+  },
+  {
+    // Map sneak motion to s/S
+    "context": "VimControl && !menu",
+    "bindings": {
+      "s": "vim::PushSneak",
+      "S": "vim::PushSneakBackward",
+    },
+  },
+  {
+    // LSP bindings
+    "context": "VimControl && !menu",
+    "bindings": {
+      "g d": "editor::GoToDefinition",
+      "g D": "editor::GoToDeclaration",
+      "g ctrl-D": "editor::GoToTypeDefinition",
+      "g I": "editor::GoToImplementation",
+      "g R": "editor::FindAllReferences",
+    },
+  },
+  {
+    // Git bindings
+    "context": "vim_mode == normal",
+    "bindings": {
+      "] h": "editor::GoToHunk",
+      "[ h": "editor::GoToPreviousHunk",
+    },
+  },
+  {
+    // Space chords
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space space": "command_palette::Toggle",
+      "space `": "pane::AlternateFile",
+      // Window
+      "space w v": "pane::SplitRight",
+      "space w s": "pane::SplitDown",
+      "space w h": "workspace::ActivatePaneLeft",
+      "space w j": "workspace::ActivatePaneDown",
+      "space w k": "workspace::ActivatePaneUp",
+      "space w l": "workspace::ActivatePaneRight",
+      "space w c": "pane::CloseActiveItem",
+      // Dock
+      "space d d": "workspace::ToggleAllDocks",
+      "space d c": "workspace::CloseAllDocks",
+      "space d p": "project_panel::ToggleFocus",
+      "space d g": "git_panel::ToggleFocus",
+      "space d t": "terminal_panel::ToggleFocus",
+      "space d D": "debug_panel::ToggleFocus",
+      "space d o": "outline_panel::ToggleFocus",
+      "space d a": "agent::ToggleFocus",
+      // Buffer
+      "space b b": "tab_switcher::ToggleAll",
+      "space b n": "pane::ActivateNextItem",
+      "space b p": "pane::ActivatePreviousItem",
+      "space b d": "pane::CloseActiveItem",
+      "space b e": "workspace::NewFile",
+      "space b s": "workspace::Save",
+      "space b w": "workspace::Save",
+      "space b W": "workspace::SaveAll",
+      "space b 1": ["pane::ActivateItem", 0],
+      "space b 2": ["pane::ActivateItem", 1],
+      "space b 3": ["pane::ActivateItem", 2],
+      "space b 4": ["pane::ActivateItem", 3],
+      "space b 5": ["pane::ActivateItem", 4],
+      "space b 6": ["pane::ActivateItem", 5],
+      "space b 7": ["pane::ActivateItem", 6],
+      "space b 8": ["pane::ActivateItem", 7],
+      "space b 9": ["pane::ActivateItem", 8],
+      "space b 0": ["pane::ActivateItem", 9],
+      // File
+      "space f f": "file_finder::Toggle",
+      // Search
+      "space s s": "workspace::NewSearch",
+      "space s o": "outline::Toggle",
+      // Code
+      "space c a": "editor::ToggleCodeActions",
+      "space c f": "editor::Format",
+      "space c r": "editor::Rename",
+      "space c l": "lsp_command_selector::Toggle",
+      "space c d": "diagnostics::DeployCurrentFile",
+      "space c D": "diagnostics::Deploy",
+      // Git
+      "space g g": "git_panel::Toggle",
+      "space g b": "git::Blame",
+      "space g d": "git::OpenFileDiff",
+      // Debug
+      "space D D": "debugger::Start",
+      "space D c": "debugger::Continue",
+      "space D i": "debugger::StepInto",
+      "space D o": "debugger::StepOver",
+      "space D u": "debugger::StepOut",
+      "space D l": "debugger::Rerun",
+      // Zed
+      "space z r": "projects::OpenRecent",
+      "space z s": "zed::OpenSettingsFile",
+      "space z k": "zed::OpenKeymapFile",
+      "space z p": "zed::OpenProjectSettingsFile",
+    },
+  },
+]

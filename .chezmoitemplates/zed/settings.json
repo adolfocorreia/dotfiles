@@ -1,4 +1,7 @@
 {
+  "git": {
+    "date_format": "locale"
+  },
   "project_panel": {
     "dock": "left"
   },
@@ -22,6 +25,9 @@
   },
   "vim_mode": true,
   "relative_line_numbers": "enabled",
+  "which_key": {
+    "enabled": true,
+  },
   "base_keymap": "Emacs",
   "theme": {
     "mode": "dark",
