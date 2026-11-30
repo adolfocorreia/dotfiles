@@ -54,6 +54,13 @@
   :config
   (add-hook 'after-init-hook #'benchmark-init/deactivate))
 
+;; Run Emacs with the same environment variables as the shell
+(use-package exec-path-from-shell
+  :demand t
+  :config
+  (when (memq window-system '(mac ns x pgtk))
+    (exec-path-from-shell-initialize)))
+
 (use-package auto-compile
   :demand t
   :config
