@@ -1,23 +1,26 @@
 {
-  "git": {
-    "date_format": "locale"
-  },
   "project_panel": {
     "dock": "left"
   },
-  "outline_panel": {
+  "git_panel": {
     "dock": "left"
   },
-  "collaboration_panel": {
-    "dock": "left"
+  "terminal_panel": {
+    "dock": "bottom"
+  },
+  "debugger_panel": {
+    "dock": "bottom"
+  },
+  "outline_panel": {
+    "dock": "right"
   },
   "agent": {
     "dock": "right",
     "favorite_models": [],
     "model_parameters": []
   },
-  "git_panel": {
-    "dock": "left"
+  "collaboration_panel": {
+    "button": false
   },
   "telemetry": {
     "diagnostics": false,
@@ -26,19 +29,31 @@
   "vim_mode": true,
   "relative_line_numbers": "enabled",
   "which_key": {
-    "enabled": true,
+    "enabled": true
   },
   "base_keymap": "Emacs",
-  "theme": {
-    "mode": "dark",
-    "light": "One Light",
-    "dark": "Catppuccin Macchiato"
+  "minimap": {
+    "show": "auto"
   },
-  "icon_theme": "Catppuccin Macchiato",
+  "git": {
+    "date_format": "iso"
+  },
+  "theme": {
+    "dark": "Catppuccin Macchiato",
+    "light": "Catppuccin Latte",
+    "mode": "dark"
+  },
   "buffer_font_features": {
     "calt": false
   },
   "title_bar": {
     "show_sign_in": false
+  },
+  "auto_install_extensions": {
+    "catpuccin": true,
+    "git-firefly": true,
+    "julia": true,
+    "sql": true,
+    "toml": true
   }
 }
