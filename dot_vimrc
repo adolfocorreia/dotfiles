@@ -82,12 +82,12 @@ if !simple_terminal
   Plug 'vim-airline/vim-airline'
 endif
 
-Plug 'cocopon/iceberg.vim'
+Plug 'joshdick/onedark.vim'
 Plug 'nanotech/jellybeans.vim'
-" Plug 'romainl/Apprentice'
+" Plug 'cocopon/iceberg.vim'
 " Plug 'drewtempelmeyer/palenight.vim'
 " Plug 'jeffkreeftmeijer/vim-dim'
-" Plug 'joshdick/onedark.vim'
+" Plug 'romainl/Apprentice'
 
 call plug#end()
 
@@ -99,7 +99,7 @@ if !simple_terminal
   let g:airline_powerline_fonts = 1
   let g:airline#extensions#tabline#enabled = 1
   set termguicolors
-  colorscheme iceberg
+  colorscheme onedark
 else
   colorscheme jellybeans
 endif
