@@ -90,15 +90,17 @@
   },
   "AutoFloatNewWindows": false,
   "ProcessIgnoreList": [
-    "Taskmgr",
     "CalculatorApp",
     "PomoDoneApp",
     "PowerToys.AdvancedPaste",
-    "speedcrunch",
-    "Super Productivity",
-    "procexp64",
     "ScreenToGif",
-    "TeamViewer"
+    "Super Productivity",
+    "Taskmgr",
+    "TeamViewer",
+    "procexp",
+    "procexp64",
+    "speedcrunch",
+    "wincompose"
   ],
   "ClassIgnoreList": [
     "#32770",
