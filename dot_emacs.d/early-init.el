@@ -53,6 +53,7 @@
 (when ON-MAC
     (setenv "MACOSX_DEPLOYMENT_TARGET" "27"))
 
+;; Add git directory to Emacs' PATH
 (let
     ((git-home (getenv "GIT_INSTALL_ROOT")))
   (if git-home (add-to-list 'exec-path (expand-file-name "cmd" git-home))))

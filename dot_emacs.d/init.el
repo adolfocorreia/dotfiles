@@ -47,6 +47,13 @@
 ;; - :mode
 
 
+;; Temporarily disable signature verification (if keys are too old)
+; (setq package-check-signature nil)
+; (use-package gnu-elpa-keyring-update
+;   :config
+;   (gnu-elpa-keyring-update))
+
+
 ;; Early setup packages
 
 (use-package benchmark-init
