@@ -6,7 +6,6 @@ repos:
       - id: check-ast
       - id: check-case-conflict
       - id: check-illegal-windows-names
-      - id: check-json
       - id: check-merge-conflict
       - id: check-toml
       - id: check-xml
@@ -25,15 +24,19 @@ repos:
     hooks:
       - id: shellcheck
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.3
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2
+  - repo: https://gitlab.com/bmares/check-json5
+    rev: v1.0.1
+    hooks:
+      - id: check-json5
   - repo: https://github.com/google/yamlfmt
     rev: v0.21.0
     hooks:
       - id: yamlfmt
   - repo: https://github.com/domluna/JuliaFormatter.jl
-    rev: v2.14.0
+    rev: v2.14.12
     hooks:
       - id: julia-formatter
   - repo: https://github.com/asottile/pyupgrade
@@ -54,11 +57,11 @@ repos:
       - id: rst-inline-touching-normal
       - id: text-unicode-replacement-char
   - repo: https://github.com/pycqa/isort
-    rev: "9.0.2"
+    rev: "10.0.0b3"
     hooks:
       - id: isort
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.0
+    rev: v0.17.6
     hooks:
       - id: ruff-check
       - id: ruff-format
