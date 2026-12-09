@@ -31,6 +31,13 @@
     },
   },
   {
+    // Go to word
+    "context": "vim_mode == normal || vim_mode == visual",
+    "bindings": {
+      "g w": "vim::HelixJumpToWord",
+    },
+  },
+  {
     // LSP bindings
     "context": "VimControl && !menu",
     "bindings": {
