@@ -41,7 +41,7 @@ Update-Path
 # Install the PSFzf module (https://github.com/kelleyma49/PSFzf) using the command "Install-Module PSFzf"
 Import-Module PSFzf
 
-# Install the CommandNotFound module
+# Install the CommandNotFound module using the command "Install-PSResource -Name Microsoft.WinGet.CommandNotFound"
 Import-Module -Name Microsoft.WinGet.CommandNotFound
 
 
@@ -49,6 +49,7 @@ Import-Module -Name Microsoft.WinGet.CommandNotFound
 ## PSReadLine configuration
 
 Set-PSReadLineOption -EditMode Vi
+Set-PSReadLineOption -HistorySavePath (Join-Path (Split-Path $PROFILE) "Microsoft.PowerShell_history.txt")
 
 # Enable bash style completion
 Set-PSReadLineKeyHandler -Key Tab -Function Complete
