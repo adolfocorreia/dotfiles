@@ -82,9 +82,9 @@ if !simple_terminal
   Plug 'vim-airline/vim-airline'
 endif
 
+Plug 'cocopon/iceberg.vim'
 Plug 'joshdick/onedark.vim'
 Plug 'nanotech/jellybeans.vim'
-" Plug 'cocopon/iceberg.vim'
 " Plug 'drewtempelmeyer/palenight.vim'
 " Plug 'jeffkreeftmeijer/vim-dim'
 " Plug 'romainl/Apprentice'
@@ -102,6 +102,9 @@ if !simple_terminal
   colorscheme onedark
 else
   colorscheme jellybeans
+endif
+if has('gui_running')
+  colorscheme iceberg
 endif
 
 
@@ -197,9 +200,7 @@ set wildignore+=*.zip,*.7z,*.tar,*.gz
 set wildmode=list:longest
 
 if has('win32')
-  set guifont=Iosevka_Extended:h11
-else
-  set guifont=Iosevka\ Term\ Expanded\ 11
+  set guifont=Hack\ Nerd\ Font\ Mono:h10
 endif
 
 if executable('rg')
@@ -280,9 +281,3 @@ nnoremap <C-w><Tab>5 5gt
 
 nnoremap <Leader>v :edit $MYVIMRC<CR>
 nnoremap <Leader>q :quitall<CR>
-
-
-""""" User commands """""
-
-command! Vtip echomsg system('curl --silent --max-time 5 https://vtip.43z.one')
-
