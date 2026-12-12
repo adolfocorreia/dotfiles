@@ -50,6 +50,9 @@ vim.g.loaded_netrwFileHandlers = 1
 -- Enable the window title.
 vim.opt.title = true
 
+-- Use rounded borders for floating windows
+vim.opt.winborder = "rounded"
+
 -- Disable showing of partial commands on the last line.
 vim.opt.showcmd = false
 
@@ -1193,6 +1196,7 @@ local PLUGINS = {
         ty = {},
         julials = {},
         fish_lsp = {},
+        powershell_es = {},
         clangd = {},
         jsonls = {
           settings = {
@@ -1309,12 +1313,6 @@ local PLUGINS = {
           -- stylua: ignore end
         end,
       })
-
-      -- UI settings
-      local style = "rounded"
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = style })
-      vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = style })
-      vim.diagnostic.config({ float = { border = style } })
     end,
   },
 
