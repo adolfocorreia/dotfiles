@@ -1,3 +1,9 @@
+# When OneDrive folder backup is active, the $PROFILE variable resolves to
+# $env:OneDrive\Documents\PowerShell\Microsoft.PowerShell_profile.ps1 instead of
+# $env:USERPROFILE\Documents\PowerShell\Microsoft.PowerShell_profile.ps1.
+# In order to simplify the chezmoi setup, simply create a link from the OneDrive
+# file to the default location.
+
 # Warn about LanguageMode (e.g. audit mode in version 7.4.0)
 # Reference: https://github.com/PowerShell/PowerShell/issues/20768
 if ($ExecutionContext.SessionState.LanguageMode -ne "FullLanguage") {
@@ -10,9 +16,14 @@ if ([System.Environment]::GetEnvironmentVariable("POWERSHELL_TELEMETRY_OPTOUT", 
   Write-Warning "POWERSHELL_TELEMETRY_OPTOUT environment variable not enabled!"
 }
 
-# Warn about $env:XDG_CONFIG_HOME not being set
-if (-Not [System.Environment]::GetEnvironmentVariable("XDG_CONFIG_HOME", "User")) {
-  Write-Warning "XDG_CONFIG_HOME environment variable not set!"
+# Warn about environment variables not being set
+@(
+"HOME",
+"XDG_CONFIG_HOME"
+) | ForEach-Object {
+  if (-Not [System.Environment]::GetEnvironmentVariable($_, "User")) {
+    Write-Warning "$_ environment variable not set!"
+  }
 }
 
 # My TMP path
