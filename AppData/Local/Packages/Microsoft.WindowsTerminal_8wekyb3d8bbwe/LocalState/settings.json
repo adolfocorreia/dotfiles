@@ -37,8 +37,8 @@
 
         // tmux-like keybindings
         // Reference: https://docs.microsoft.com/en-us/windows/terminal/customize-settings/actions
-        { "command": { "action": "splitPane",  "split": "horizontal", "splitMode": "duplicate" }, "id": "User.splitPane.horizontal" },
-        { "command": { "action": "splitPane",  "split": "vertical",   "splitMode": "duplicate" }, "id": "User.splitPane.vertical" },
+        { "command": { "action": "splitPane",  "split": "down",  "splitMode": "duplicate" }, "id": "User.splitPane.horizontal" },
+        { "command": { "action": "splitPane",  "split": "right", "splitMode": "duplicate" }, "id": "User.splitPane.vertical" },
         { "command": { "action": "moveFocus",  "direction": "left"  }, "id": "User.moveFocus.left" },
         { "command": { "action": "moveFocus",  "direction": "down"  }, "id": "User.moveFocus.down" },
         { "command": { "action": "moveFocus",  "direction": "up"    }, "id": "User.moveFocus.up" },
@@ -47,10 +47,10 @@
         { "command": { "action": "resizePane", "direction": "down"  }, "id": "User.resizePane.down" },
         { "command": { "action": "resizePane", "direction": "up"    }, "id": "User.resizePane.up" },
         { "command": { "action": "resizePane", "direction": "right" }, "id": "User.resizePane.right" },
+        { "command": { "action": "nextTab" }, "id": "User.nextTab" },
+        { "command": { "action": "prevTab" }, "id": "User.prevTab" },
         { "command": "duplicateTab",   "id": "User.duplicateTab" },
         { "command": "closePane",      "id": "User.closePane" },
-        { "command": "nextTab",        "id": "User.nextTab" },
-        { "command": "prevTab",        "id": "User.prevTab" },
         { "command": "togglePaneZoom", "id": "User.togglePaneZoom" },
 
         // Scroll up and down
@@ -225,30 +225,30 @@
             "brightYellow":        "#E0AF68"
         },
         {
-            "name": "Gruvbox",
+            "name":                "Gruvbox",
 
-            "cursorColor": "#ebdbb2",
-            "selectionBackground": "#665c54",
+            "cursorColor":         "#EBDBB2",
+            "selectionBackground": "#665C54",
 
-            "background": "#282828",
-            "foreground": "#ebdbb2",
+            "background":          "#282828",
+            "foreground":          "#EBDBB2",
 
-            "black": "#282828",
-            "blue": "#458588",
-            "cyan": "#689d6a",
-            "green": "#98971a",
-            "purple": "#b16286",
-            "red": "#cc241d",
-            "white": "#a89984",
-            "yellow": "#d79921",
-            "brightBlack": "#928374",
-            "brightBlue": "#83a598",
-            "brightCyan": "#8ec07c",
-            "brightGreen": "#b8bb26",
-            "brightPurple": "#d3869b",
-            "brightRed": "#fb4934",
-            "brightWhite": "#ebdbb2",
-            "brightYellow": "#fabd2f",
+            "black":               "#282828",
+            "blue":                "#458588",
+            "cyan":                "#689D6A",
+            "green":               "#98971A",
+            "purple":              "#B16286",
+            "red":                 "#CC241D",
+            "white":               "#A89984",
+            "yellow":              "#D79921",
+            "brightBlack":         "#928374",
+            "brightBlue":          "#83A598",
+            "brightCyan":          "#8EC07C",
+            "brightGreen":         "#B8BB26",
+            "brightPurple":        "#D3869B",
+            "brightRed":           "#FB4934",
+            "brightWhite":         "#EBDBB2",
+            "brightYellow":        "#FABD2F"
         }
     ]
 }
