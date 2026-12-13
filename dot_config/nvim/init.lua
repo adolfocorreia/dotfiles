@@ -481,7 +481,7 @@ local LEADER_MAPPINGS = {
   { "<Leader>co", "<Cmd>AerialToggle<CR>",              desc = "Toggle code outline" },
   { "<Leader>cu", "<Cmd>Telescope undo<CR>",            desc = "Search undo tree" },
   { "<Leader>cn", "<Cmd>Neogen<CR>",                    desc = "Generate annotation" },
-  { "<Leader>cs", "<Cmd>Spectre<CR>",                   desc = "Search and replace" },
+  -- { "<Leader>cs", "<Cmd>Spectre<CR>",                   desc = "Search and replace" },
   { "<Leader>cp", "<Cmd>Copilot panel<CR>",             desc = "Open Copilot window" },
   { "<Leader>ct", "<Cmd>Copilot toggle<CR>",            desc = "Toggle Copilot on/off" },
 
@@ -605,17 +605,18 @@ local LEADER_MAPPINGS = {
   { "<Leader>rh", "<Cmd>IronHide<CR>",            desc = "Hide REPL" },
   { "<Leader>rs", "<Cmd>vsplit<Bar>terminal<CR>", desc = "Open system shell" },
 
-  { "<Leader>h", group = "harpoon" },
-  { "<Leader>hh", "<Cmd>lua require('harpoon').ui:toggle_quick_menu(require('harpoon'):list())<CR>", desc = "Toggle quick menu" },
-  { "<Leader>hH", "<Cmd>Telescope harpoon marks<CR>",                                                desc = "Search marks" },
-  { "<Leader>ha", "<Cmd>lua require('harpoon'):list():append()<CR>",                                 desc = "Add file" },
-  { "<Leader>h1", "<Cmd>lua require('harpoon'):list():select(1)<CR>",                                desc = "Go to selection 1" },
-  { "<Leader>h2", "<Cmd>lua require('harpoon'):list():select(2)<CR>",                                desc = "Go to selection 2" },
-  { "<Leader>h3", "<Cmd>lua require('harpoon'):list():select(3)<CR>",                                desc = "Go to selection 3" },
-  { "<Leader>h4", "<Cmd>lua require('harpoon'):list():select(4)<CR>",                                desc = "Go to selection 4" },
-  { "<Leader>h5", "<Cmd>lua require('harpoon'):list():select(5)<CR>",                                desc = "Go to selection 5" },
-  { "<Leader>hn", "<Cmd>lua require('harpoon'):list():next()<CR>",                                   desc = "Go to next mark" },
-  { "<Leader>hp", "<Cmd>lua require('harpoon'):list():prev()<CR>",                                   desc = "Go to previous mark" },
+  -- TODO: plenary.nvim is deprecated
+  -- { "<Leader>h", group = "harpoon" },
+  -- { "<Leader>hh", "<Cmd>lua require('harpoon').ui:toggle_quick_menu(require('harpoon'):list())<CR>", desc = "Toggle quick menu" },
+  -- { "<Leader>hH", "<Cmd>Telescope harpoon marks<CR>",                                                desc = "Search marks" },
+  -- { "<Leader>ha", "<Cmd>lua require('harpoon'):list():append()<CR>",                                 desc = "Add file" },
+  -- { "<Leader>h1", "<Cmd>lua require('harpoon'):list():select(1)<CR>",                                desc = "Go to selection 1" },
+  -- { "<Leader>h2", "<Cmd>lua require('harpoon'):list():select(2)<CR>",                                desc = "Go to selection 2" },
+  -- { "<Leader>h3", "<Cmd>lua require('harpoon'):list():select(3)<CR>",                                desc = "Go to selection 3" },
+  -- { "<Leader>h4", "<Cmd>lua require('harpoon'):list():select(4)<CR>",                                desc = "Go to selection 4" },
+  -- { "<Leader>h5", "<Cmd>lua require('harpoon'):list():select(5)<CR>",                                desc = "Go to selection 5" },
+  -- { "<Leader>hn", "<Cmd>lua require('harpoon'):list():next()<CR>",                                   desc = "Go to next mark" },
+  -- { "<Leader>hp", "<Cmd>lua require('harpoon'):list():prev()<CR>",                                   desc = "Go to previous mark" },
 
   { "<Leader>m", group = "misc" },
   { "<Leader>mi", "<Cmd>IBLToggle<CR>",                                 desc = "Toggle indent lines" },
@@ -714,9 +715,10 @@ local PLUGINS = {
   },
 
   -- Automated session management.
+  -- TODO: possession.nvim is deprecated
   {
-    "jedrzejboczar/possession.nvim",
-    dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+    "josh-nz/possession.nvim",
+    dependencies = { "nvim-telescope/telescope.nvim" },
     event = "VeryLazy",
     config = function()
       require("possession").setup({
@@ -768,7 +770,8 @@ local PLUGINS = {
   -- Jump to any forward (s__) or backward (S__) location specified by two characters.
   -- In case of multiple targets, a third character (label) can be used.
   {
-    "ggandor/leap.nvim",
+    "andyg/leap.nvim",
+    url = "https://codeberg.org/andyg/leap.nvim",
     dependencies = { "tpope/vim-repeat" },
     keys = { "s", "S" },
     config = function()
@@ -956,16 +959,17 @@ local PLUGINS = {
   },
 
   -- Navigate between bookmarked files.
-  {
-    "ThePrimeagen/harpoon",
-    branch = "harpoon2",
-    lazy = true, -- loaded when require'd
-    dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
-    config = function()
-      require("harpoon"):setup({})
-      require("telescope").load_extension("harpoon")
-    end,
-  },
+  -- TODO: plenary.nvim is deprecated
+  -- {
+  --   "ThePrimeagen/harpoon",
+  --   branch = "harpoon2",
+  --   lazy = true, -- loaded when require'd
+  --   dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+  --   config = function()
+  --     require("harpoon"):setup({})
+  --     require("telescope").load_extension("harpoon")
+  --   end,
+  -- },
 
   --- Custom motions and text objects ---
 
@@ -1027,14 +1031,15 @@ local PLUGINS = {
   },
 
   -- Search and replace panel using rg/sed.
-  {
-    "nvim-pack/nvim-spectre",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    cmd = "Spectre",
-    config = function()
-      require("spectre").setup()
-    end,
-  },
+  -- TODO: plenary.nvim is deprecated
+  -- {
+  --   "nvim-pack/nvim-spectre",
+  --   dependencies = { "nvim-lua/plenary.nvim" },
+  --   cmd = "Spectre",
+  --   config = function()
+  --     require("spectre").setup()
+  --   end,
+  -- },
 
   --- Language support ---
 
@@ -1527,7 +1532,7 @@ local PLUGINS = {
           "java",
           "javascript",
           "json",
-          "jsonc",
+          "json5",
           "julia",
           "lua",
           "luadoc",
@@ -1636,7 +1641,6 @@ local PLUGINS = {
     "nvim-neotest/neotest",
     dependencies = {
       "nvim-neotest/nvim-nio",
-      "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
 
       -- Language adapters
@@ -1748,7 +1752,6 @@ local PLUGINS = {
     "lewis6991/gitsigns.nvim",
     event = "BufReadPre",
     cmd = { "Gitsigns" },
-    dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       -- TODO: set key bindings: https://github.com/lewis6991/gitsigns.nvim#keymaps
       require("gitsigns").setup({
@@ -1805,9 +1808,8 @@ local PLUGINS = {
 
   -- Tab page interface for cycling through diffs
   {
-    "sindrets/diffview.nvim",
+    "dlyongemallo/diffview-plus.nvim",
     cmd = { "DiffviewOpen", "DiffviewFileHistory" },
-    dependencies = { "nvim-lua/plenary.nvim" },
     config = true,
   },
 
@@ -1823,10 +1825,9 @@ local PLUGINS = {
   -- - <C-t>: open selection in new tab
   {
     "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
+    version = "*",
     cmd = { "Telescope" },
     dependencies = {
-      { "nvim-lua/plenary.nvim" },
       { "nvim-telescope/telescope-file-browser.nvim" },
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
       { "debugloop/telescope-undo.nvim" },
@@ -2163,7 +2164,6 @@ local PLUGINS = {
   {
     "folke/todo-comments.nvim",
     event = "BufReadPre",
-    dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       require("todo-comments").setup()
     end,
