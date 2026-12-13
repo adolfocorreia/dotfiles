@@ -56,6 +56,8 @@ sethandler <S-Down> a:ide
 sethandler <S-Left> a:ide
 sethandler <S-Right> a:ide
 sethandler <S-Enter> a:ide
+sethandler <Home> a:vim
+sethandler <End> a:vim
 
 
 """ Options
@@ -102,7 +104,7 @@ set ideawrite=file
 " - HarpoonIJ:           https://github.com/AlexGirardDev/HarpoonIJ
 " - IdeaVim-Quickscope:  https://github.com/joshestein/ideavim-quickscope
 " - TabMover:            https://github.com/mikinw/TabMover
-" - Vim FunctionTextObj: https://github.com/jphalip/ideavim-functiontextobj
+" - Vim AnyObject:       https://github.com/magidc/ideavim-anyobject
 " - Which-Key:           https://github.com/TheBlob42/idea-which-key
 
 " Useful bindings
@@ -117,12 +119,16 @@ set quickscope
 set vim-paragraph-motion
 
 " Text objects
-set argtextobj       " a
-set functiontextobj  " f
-set mini-ai          " b, q
-set textobj-entire   " e
-set textobj-indent   " i
-let g:argtextobj_pairs = "(:),{:},<:>,[:]"
+set mini-ai  " b, q
+set anyobject
+let g:anyobject_included = "anyArgOrItem,anyClass,anyComment,anyDocument,anyIndentBlock,anyLambdaOrFunction,anySubword"
+let g:anyobject_map_anyargoritem = "a"
+let g:anyobject_map_anyclass = "c"
+let g:anyobject_map_anycomment = "k"
+let g:anyobject_map_anydocument = "e"
+let g:anyobject_map_anyindentblock = "i"
+let g:anyobject_map_anylambdaorfunction = "f"
+let g:anyobject_map_anysubword = "v"
 
 " NERDTree bindings: https://github.com/JetBrains/ideavim/wiki/NERDTree-support
 " - o: open file or directory
