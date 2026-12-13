@@ -213,7 +213,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = "YankSteadyView",
   desc = "Highlight when yanking text",
   callback = function()
-    vim.highlight.on_yank({ timeout = 500 })
+    vim.hl.on_yank({ timeout = 500 })
   end,
 })
 local pre_yank_view = nil
