@@ -1,0 +1,9 @@
+# Windows environment variables:
+# - YAZI_CONFIG_HOME=%USERPROFILE%\.config\yazi
+# - YAZI_FILE_ONE=%GIT_INSTALL_ROOT%\usr\bin\file.exe
+
+[opener]
+edit = [
+  { run = "$EDITOR %s",  block = true, for = "unix" },
+  { run = "%EDITOR% %s", block = true, for = "windows" },
+]

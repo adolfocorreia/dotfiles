@@ -18,6 +18,7 @@ if ([System.Environment]::GetEnvironmentVariable("POWERSHELL_TELEMETRY_OPTOUT", 
 
 # Warn about environment variables not being set
 @(
+"EDITOR",
 "HOME",
 "XDG_CONFIG_HOME"
 ) | ForEach-Object {
@@ -203,6 +204,22 @@ Set-Alias -Name trash -Value recycle-bin
 Function vi { & nvim --clean $args }
 Function pipx { & python $env:APPS\pipx\pipx.pyz $args }
 Function ipython { & python -m IPython --profile=vi $args }
+
+
+# Change directory when exiting yazi
+
+Function y {
+  $tmp = (New-TemporaryFile).FullName
+  yazi @args --cwd-file="$tmp"
+  $cwd = Get-Content -Path $tmp -Encoding UTF8
+  if ($cwd -and $cwd -ne $PWD.Path -and (Test-Path -LiteralPath $cwd -PathType Container)) {
+    Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+  }
+  Remove-Item -Path $tmp
+}
+
+
+# Create directory junction or file hard link (without admin rights)
 
 Function New-Link (
     [Parameter(Mandatory=$true)] [String] $link,
