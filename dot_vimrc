@@ -95,16 +95,17 @@ call plug#end()
 """"" Theme configuration """""
 
 set background=dark
-if !simple_terminal
+if simple_terminal
+  colorscheme jellybeans
+else
   let g:airline_powerline_fonts = 1
   let g:airline#extensions#tabline#enabled = 1
   set termguicolors
-  colorscheme onedark
-else
-  colorscheme jellybeans
-endif
-if has('gui_running')
-  colorscheme iceberg
+  if windows
+    colorscheme onedark
+  else
+    colorscheme iceberg
+  endif
 endif
 
 
